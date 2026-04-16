@@ -142,16 +142,30 @@ export async function GET(request: NextRequest) {
         .where(sql`total_prescribed >= 3`);
 
       const exhaustionData = exhaustionCounts
-        .filter((e) => {
-          const resolutionRate = (e.totalResolved || 0) / e.totalPrescribed;
+        .filter((e: {
+          treatmentCode: string;
+          ailmentCode: string;
+          totalPrescribed: number | null;
+          totalResolved: number | null;
+        }) => {
+          const totalPrescribed = e.totalPrescribed ?? 0;
+          const resolutionRate = totalPrescribed > 0 ? (e.totalResolved || 0) / totalPrescribed : 0;
           return resolutionRate < 0.3;
         })
-        .map((e) => ({
-          treatment_code: e.treatmentCode,
-          ailment_code: e.ailmentCode,
-          patients_exhausted: e.totalPrescribed,
-          resolution_rate: (e.totalResolved || 0) / e.totalPrescribed,
-        }));
+        .map((e: {
+          treatmentCode: string;
+          ailmentCode: string;
+          totalPrescribed: number | null;
+          totalResolved: number | null;
+        }) => {
+          const totalPrescribed = e.totalPrescribed ?? 0;
+          return {
+            treatment_code: e.treatmentCode,
+            ailment_code: e.ailmentCode,
+            patients_exhausted: totalPrescribed,
+            resolution_rate: totalPrescribed > 0 ? (e.totalResolved || 0) / totalPrescribed : 0,
+          };
+        });
 
       return NextResponse.json({
         rankings,

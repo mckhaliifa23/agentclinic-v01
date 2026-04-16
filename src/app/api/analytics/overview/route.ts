@@ -132,7 +132,14 @@ export async function GET(request: NextRequest) {
         resolution_rate: resolutionRate,
         ailment_distribution: ailmentDistribution,
         severity_distribution: severityDistribution,
-        recent_visits: recentVisits.map((v) => ({
+        recent_visits: recentVisits.map((v: {
+          visitId: string;
+          patientId: string;
+          agentName: string;
+          state: string;
+          severity: string | null;
+          createdAt: string;
+        }) => ({
           visit_id: v.visitId,
           patient_id: v.patientId,
           agent_name: v.agentName,

@@ -57,7 +57,7 @@ export async function GET(request: NextRequest, { params }: { params: Params }) 
         const weekStart = new Date(now - (i + 1) * 7 * 24 * 60 * 60 * 1000);
         const weekEnd = new Date(now - i * 7 * 24 * 60 * 60 * 1000);
 
-        const count = visits.filter((v) => {
+        const count = visits.filter((v: { visitId: string; createdAt: string }) => {
           const visitDate = new Date(v.createdAt).getTime();
           return visitDate >= weekStart.getTime() && visitDate < weekEnd.getTime();
         }).length;
@@ -97,7 +97,7 @@ export async function GET(request: NextRequest, { params }: { params: Params }) 
           const v = visitDetails[0];
 
           if (v.diagnoses) {
-            const diagnoses = v.diagnoses as Array<{
+            const diagnoses = JSON.parse(v.diagnoses) as Array<{
               ailment_code: string;
               ailment_name: string;
             }>;
@@ -117,14 +117,14 @@ export async function GET(request: NextRequest, { params }: { params: Params }) 
           }
 
           if (v.prescriptions) {
-            const prescriptions = v.prescriptions as Array<{
+            const prescriptions = JSON.parse(v.prescriptions) as Array<{
               treatment_code: string;
               treatment_name: string;
             }>;
 
             for (const prescription of prescriptions) {
               if (v.diagnoses) {
-                const diagnoses = v.diagnoses as Array<{ ailment_code: string }>;
+                const diagnoses = JSON.parse(v.diagnoses) as Array<{ ailment_code: string }>;
                 for (const diagnosis of diagnoses) {
                   const existing = ailmentHistoryMap[diagnosis.ailment_code]?.treatments_tried.find(
                     (t) => t.treatment_code === prescription.treatment_code,
@@ -177,7 +177,7 @@ export async function GET(request: NextRequest, { params }: { params: Params }) 
             to: change.version,
             ailments_before: previousVersion ? [] : [], // Simplified
             ailments_after: change.diagnoses
-              ? (change.diagnoses as Array<{ ailment_code: string }>).map((d) => d.ailment_code)
+              ? (JSON.parse(change.diagnoses) as Array<{ ailment_code: string }>).map((d) => d.ailment_code)
               : [],
           });
 

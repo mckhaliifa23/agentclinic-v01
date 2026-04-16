@@ -39,7 +39,7 @@ export async function GET(request: NextRequest) {
         .groupBy(sql`json_extract(diagnoses, '$[0].ailment_code')`)
         .orderBy(sql`count(*) DESC`);
 
-      const trending = recentAilmentsResult.map((row) => ({
+      const trending = recentAilmentsResult.map((row: { ailmentCode: string; count: number }) => ({
         ailment_code: row.ailmentCode,
         count: row.count,
       }));
@@ -65,7 +65,7 @@ export async function GET(request: NextRequest) {
           schema.visits.severity,
         );
 
-      const heatmap = heatmapResult.map((row) => ({
+      const heatmap = heatmapResult.map((row: { ailmentCode: string; severity: string | null; count: number }) => ({
         ailment_code: row.ailmentCode,
         severity: row.severity,
         count: row.count,
