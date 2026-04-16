@@ -1,0 +1,19 @@
+/tmp
+/out-tsc
+
+/node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+/.pnp
+.pnp.js
+
+.vscode/*
+
+# macOS
+.DS_Store
+
+# JetBrains IDEs
+.idea/*.iml
+.idea/modules.xml
+.idea/vcs.xml
