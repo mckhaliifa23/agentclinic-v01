@@ -10,7 +10,7 @@ import {
   getAgentCountForAilment,
   getAilmentsWithAgentCounts
 } from './index.js'
-import type { Agent, Ailment } from './types.js'
+import type { Agent, Ailment, IdOnly } from './types.js'
 
 describe('Database queries', () => {
   beforeEach(() => {
@@ -35,10 +35,10 @@ describe('Database queries', () => {
     `)
 
     // Get the actual IDs assigned
-    const anxiety = db.prepare('SELECT id FROM ailments WHERE name = ?').get('Anxiety') as { id: number }
-    const depression = db.prepare('SELECT id FROM ailments WHERE name = ?').get('Depression') as { id: number }
-    const agent1 = db.prepare('SELECT id FROM agents WHERE name = ?').get('Test Agent 1') as { id: number }
-    const agent2 = db.prepare('SELECT id FROM agents WHERE name = ?').get('Test Agent 2') as { id: number }
+    const anxiety = db.prepare('SELECT id FROM ailments WHERE name = ?').get('Anxiety') as IdOnly
+    const depression = db.prepare('SELECT id FROM ailments WHERE name = ?').get('Depression') as IdOnly
+    const agent1 = db.prepare('SELECT id FROM agents WHERE name = ?').get('Test Agent 1') as IdOnly
+    const agent2 = db.prepare('SELECT id FROM agents WHERE name = ?').get('Test Agent 2') as IdOnly
 
     // Create relationships using the actual IDs
     db.prepare('INSERT INTO agent_ailments (agent_id, ailment_id) VALUES (?, ?)').run(agent1.id, anxiety.id)

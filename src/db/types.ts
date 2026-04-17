@@ -18,3 +18,7 @@ export interface AgentAilment {
   agent_id: number
   ailment_id: number
 }
+
+export interface IdOnly {
+  id: number
+}
