@@ -10,7 +10,17 @@ AgentClinic is a server-side TypeScript application. All rendering happens on th
 | Runtime | Node.js | Stable, well-supported, vast ecosystem |
 | Server framework | **Hono** | Lightweight, TypeScript-first, fast, excellent DX; routes and middleware feel natural |
 | Templating | Hono JSX (server-side) | JSX without React overhead; components are just functions |
-   | CSS | Plain CSS + CSS custom properties | No build step required; Steve gets a modern, attractive result; responsive design with media queries |
+| CSS | **PicoCSS** | Semantic HTML gets styling automatically; no class names needed; built-in responsive design; dark mode support; minimal configuration |
+
+## Recommended: PicoCSS
+
+[PicoCSS](https://picocss.com) is chosen because:
+
+- Semantic HTML elements are styled automatically — no class names required
+- Built-in responsive design with CSS grid and flexbox utilities
+- Dark mode support via a single data attribute
+- Minimal configuration — works great out of the box
+- Accessible by default with proper contrast and focus states
 
 ## Recommended: Hono
 
@@ -43,3 +53,4 @@ AgentClinic is a server-side TypeScript application. All rendering happens on th
 - No React, Vue, or Svelte — server-side rendering keeps the stack simple
 - No ORM — SQL is sufficient at this scale
 - No Docker — not yet; that's a later phase concern
+- No Tailwind, Bootstrap, or other utility-first frameworks — PicoCSS handles this with semantic HTML
