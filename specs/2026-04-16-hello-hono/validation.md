@@ -53,6 +53,25 @@ Phase 1 is complete when all four categories below pass. The implementation shou
 
 ---
 
+## 5. Responsive Design Verified
+
+- [ ] CSS uses mobile-first approach with min-width media queries
+- [ ] Layout works on mobile screens (< 640px):
+  - [ ] Header navigation scrolls horizontally or stacks
+  - [ ] Main content is readable without horizontal scrolling
+  - [ ] Footer content is properly formatted
+- [ ] Layout works on tablet screens (640px - 1024px):
+  - [ ] Navigation adapts appropriately
+  - [ ] Content uses appropriate spacing
+- [ ] Layout works on desktop screens (> 1024px):
+  - [ ] Max-width constraints prevent overly wide content
+  - [ ] Navigation uses full width appropriately
+- [ ] Viewport meta tag is present: `<meta name="viewport" content="width=device-width, initial-scale=1.0">`
+- [ ] Images and media use `max-width: 100%` (when added in later phases)
+- [ ] Touch targets are at least 44x44 pixels for mobile interaction
+
+---
+
 ## Merge Checklist
 
 Before merging to `main`:

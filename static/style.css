@@ -157,3 +157,130 @@ main p {
   font-size: var(--text-lg);
   color: var(--color-text-muted);
 }
+
+/* Responsive Design */
+/* Mobile First Approach - Base styles above are for mobile */
+
+/* Tablet and up (640px+) */
+@media (min-width: 640px) {
+  :root {
+    --header-height: 70px;
+  }
+
+  main {
+    padding: var(--spacing-2xl) var(--spacing-lg);
+  }
+
+  header {
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  main h1 {
+    font-size: 2.25rem;
+  }
+
+  main p {
+    font-size: 1.125rem;
+  }
+}
+
+/* Desktop and up (1024px+) */
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 80px;
+  }
+
+  main {
+    padding: var(--spacing-2xl) var(--spacing-xl);
+  }
+
+  header {
+    padding: var(--spacing-md) var(--spacing-xl);
+  }
+
+  main h1 {
+    font-size: 2.5rem;
+  }
+
+  main p {
+    font-size: 1.25rem;
+  }
+
+  /* Enhance navigation spacing on desktop */
+  .nav-links {
+    gap: var(--spacing-xl);
+  }
+
+  .nav-links a {
+    font-size: var(--text-lg);
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+}
+
+/* Small mobile optimization (< 375px) */
+@media (max-width: 374px) {
+  header nav {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    width: 100%;
+    overflow-x: auto;
+    gap: var(--spacing-md);
+    padding-bottom: var(--spacing-xs);
+  }
+
+  main {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  main h1 {
+    font-size: 1.5rem;
+  }
+
+  main p {
+    font-size: var(--text-base);
+  }
+}
+
+/* Ensure touch targets are large enough on mobile */
+@media (max-width: 639px) {
+  a,
+  button {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links a {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-primary: #0044cc;
+    --color-text: #000000;
+    --color-border: #000000;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}

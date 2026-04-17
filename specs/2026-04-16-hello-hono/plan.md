@@ -74,8 +74,15 @@
    - Basic reset (box-sizing, margins)
    - Typography styles
    - Layout styles for header, main, footer
+   - Mobile-first responsive design with media queries
+   - Breakpoints: mobile (< 640px), tablet (640px - 1024px), desktop (> 1024px)
+   - Flexible layouts using max-width and fluid spacing
 6.7 Move CSS to `static/style.css` and update layout link to `/static/style.css`
 6.8 Add `/static/style.css` route to serve the CSS file
+6.9 Test responsive behavior:
+   - Header navigation adapts to mobile (horizontal scroll or stack)
+   - Main content uses appropriate max-width for readability
+   - Footer remains accessible on all screen sizes
 
 ## 7. Validation
 

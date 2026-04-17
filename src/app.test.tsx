@@ -117,6 +117,28 @@ describe('Server Routes', () => {
       expect(css).toContain('main')
       expect(css).toContain('footer')
     })
+
+    it('should contain responsive media queries', async () => {
+      const res = await app.request('/static/style.css')
+      const css = await res.text()
+      expect(css).toContain('@media')
+      expect(css).toContain('min-width: 640px')
+      expect(css).toContain('min-width: 1024px')
+    })
+
+    it('should contain mobile-first responsive design', async () => {
+      const res = await app.request('/static/style.css')
+      const css = await res.text()
+      expect(css).toContain('max-width')
+      expect(css).toContain('Responsive Design')
+    })
+
+    it('should contain accessibility features', async () => {
+      const res = await app.request('/static/style.css')
+      const css = await res.text()
+      expect(css).toContain('prefers-reduced-motion')
+      expect(css).toContain('prefers-contrast')
+    })
   })
 
   describe('404 Routes', () => {

@@ -10,12 +10,14 @@ Phases are intentionally small — each one is a shippable slice of work, indepe
 - Confirm TypeScript types work end-to-end
 - Server-side JSX layout component (header, nav, main, footer)
 - Basic CSS (custom properties, reset, typography)
+- Responsive CSS with mobile-first approach
 - All routes render inside the shared layout
 - Vitest tests covering core functionality
 
 ## Phase 2 — Base Layout
 - Server-side JSX layout component (header, nav, main, footer)
 - Basic CSS (custom properties, reset, typography)
+- Responsive design with media queries for all screen sizes
 - All routes render inside the shared layout
 - Vitest tests for layout components
 
