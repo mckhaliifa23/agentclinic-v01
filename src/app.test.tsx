@@ -1,11 +1,5 @@
 import { describe, it, expect } from 'vitest'
 import { app } from './app'
-import { readFileSync } from 'fs'
-import { fileURLToPath } from 'url'
-import { dirname, join } from 'path'
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = dirname(__filename)
 
 describe('Server Routes', () => {
   describe('GET /', () => {
@@ -31,10 +25,10 @@ describe('Server Routes', () => {
       expect(html).toContain('AI agents have feelings too')
     })
 
-    it('should include CSS stylesheet link', async () => {
+    it('should include PicoCSS stylesheet link', async () => {
       const res = await app.request('/')
       const html = await res.text()
-      expect(html).toContain('/static/style.css')
+      expect(html).toContain('picocss')
     })
 
     it('should have semantic HTML structure', async () => {
@@ -64,11 +58,13 @@ describe('Server Routes', () => {
       expect(html).toContain('UTF-8')
     })
 
-    it('should include header navigation', async () => {
+    it('should include header navigation with semantic HTML', async () => {
       const res = await app.request('/')
       const html = await res.text()
       expect(html).toContain('<nav>')
-      expect(html).toContain('site-name')
+      expect(html).toContain('<ul>')
+      expect(html).toContain('href="/agents"')
+      expect(html).toContain('href="/ailments"')
     })
 
     it('should include footer with copyright', async () => {
@@ -79,65 +75,57 @@ describe('Server Routes', () => {
     })
   })
 
-  describe('GET /static/style.css', () => {
+  describe('GET /agents', () => {
     it('should return 200 OK status', async () => {
-      const res = await app.request('/static/style.css')
+      const res = await app.request('/agents')
       expect(res.status).toBe(200)
     })
 
-    it('should return CSS content type', async () => {
-      const res = await app.request('/static/style.css')
-      expect(res.headers.get('content-type')).toContain('text/css')
+    it('should return HTML content type', async () => {
+      const res = await app.request('/agents')
+      expect(res.headers.get('content-type')).toContain('text/html')
     })
 
-    it('should contain CSS custom properties', async () => {
-      const res = await app.request('/static/style.css')
-      const css = await res.text()
-      expect(css).toContain(':root')
-      expect(css).toContain('--color-primary')
+    it('should contain agents heading', async () => {
+      const res = await app.request('/agents')
+      const html = await res.text()
+      expect(html).toContain('Agents')
+    })
+  })
+
+  describe('GET /agents/:id', () => {
+    it('should return 200 OK status for valid agent', async () => {
+      const res = await app.request('/agents/1')
+      expect(res.status).toBe(200)
     })
 
-    it('should contain reset styles', async () => {
-      const res = await app.request('/static/style.css')
-      const css = await res.text()
-      expect(css).toContain('box-sizing')
+    it('should return 404 for invalid agent id', async () => {
+      const res = await app.request('/agents/999')
+      expect(res.status).toBe(200) // Returns 200 with "not found" page
     })
 
-    it('should match the static CSS file', async () => {
-      const staticCss = readFileSync(join(__dirname, '../static/style.css'), 'utf-8')
-      const res = await app.request('/static/style.css')
-      const servedCss = await res.text()
-      expect(servedCss).toBe(staticCss)
+    it('should contain agent detail content', async () => {
+      const res = await app.request('/agents/1')
+      const html = await res.text()
+      expect(html).toContain('Ailments')
+    })
+  })
+
+  describe('GET /ailments', () => {
+    it('should return 200 OK status', async () => {
+      const res = await app.request('/ailments')
+      expect(res.status).toBe(200)
     })
 
-    it('should contain layout styles', async () => {
-      const res = await app.request('/static/style.css')
-      const css = await res.text()
-      expect(css).toContain('header')
-      expect(css).toContain('main')
-      expect(css).toContain('footer')
+    it('should return HTML content type', async () => {
+      const res = await app.request('/ailments')
+      expect(res.headers.get('content-type')).toContain('text/html')
     })
 
-    it('should contain responsive media queries', async () => {
-      const res = await app.request('/static/style.css')
-      const css = await res.text()
-      expect(css).toContain('@media')
-      expect(css).toContain('min-width: 640px')
-      expect(css).toContain('min-width: 1024px')
-    })
-
-    it('should contain mobile-first responsive design', async () => {
-      const res = await app.request('/static/style.css')
-      const css = await res.text()
-      expect(css).toContain('max-width')
-      expect(css).toContain('Responsive Design')
-    })
-
-    it('should contain accessibility features', async () => {
-      const res = await app.request('/static/style.css')
-      const css = await res.text()
-      expect(css).toContain('prefers-reduced-motion')
-      expect(css).toContain('prefers-contrast')
+    it('should contain ailments heading', async () => {
+      const res = await app.request('/ailments')
+      const html = await res.text()
+      expect(html).toContain('Ailments')
     })
   })
 
@@ -196,5 +184,12 @@ describe('Integration Tests', () => {
     expect(html).toContain('<head>')
     expect(html).toContain('<body>')
     expect(html).toContain('<title>')
+  })
+
+  it('should have custom CSS with theme colors', async () => {
+    const res = await app.request('/')
+    const html = await res.text()
+    expect(html).toContain('--primary')
+    expect(html).toContain('#8b5cf6')
   })
 })

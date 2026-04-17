@@ -1,13 +1,12 @@
 import { Hono } from 'hono'
 import { Home } from './Home'
-import { readFileSync } from 'fs'
-import { fileURLToPath } from 'url'
-import { dirname, join } from 'path'
+import { Agents } from './pages/Agents'
+import { AgentDetail } from './pages/AgentDetail'
+import { Ailments } from './pages/Ailments'
+import { getDb } from '../db/database.js'
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = dirname(__filename)
-
-const css = readFileSync(join(__dirname, '../static/style.css'), 'utf-8')
+// Initialize database
+getDb()
 
 export const app = new Hono()
 
@@ -15,8 +14,15 @@ app.get('/', (c) => {
   return c.html(<Home />)
 })
 
-app.get('/static/style.css', (c) => {
-  return c.text(css, 200, {
-    'Content-Type': 'text/css; charset=utf-8'
-  })
+app.get('/agents', (c) => {
+  return c.html(<Agents />)
+})
+
+app.get('/agents/:id', (c) => {
+  const id = c.req.param('id')
+  return c.html(<AgentDetail id={id} />)
+})
+
+app.get('/ailments', (c) => {
+  return c.html(<Ailments />)
 })
