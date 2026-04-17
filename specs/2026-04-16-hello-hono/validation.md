@@ -2,7 +2,7 @@
 
 ## Success Definition
 
-Phase 1 is complete when all three categories below pass. The implementation should be simple, minimal, type-safe, and deliver a working AgentClinic home page.
+Phase 1 is complete when all four categories below pass. The implementation should be simple, minimal, type-safe, and deliver a working AgentClinic home page.
 
 ---
 
@@ -33,10 +33,23 @@ Phase 1 is complete when all three categories below pass. The implementation sho
 ## 3. Development Workflow Verified
 
 - [ ] `tsx watch` is configured and working
-- [ ] Modifying `src/index.ts` or `src/home.ts` triggers auto-restart
+- [ ] Modifying `src/index.tsx` or `src/Home.tsx` triggers auto-restart
 - [ ] Changes are reflected immediately on browser refresh
 - [ ] Package.json has a working `"dev"` script
-- [ ] Project structure is clean: `src/index.ts` and `src/home.ts` exist
+- [ ] Project structure is clean: `src/index.tsx` and `src/Home.tsx` exist
+
+---
+
+## 4. Vitest Tests Pass
+
+- [ ] `npm run test:run` completes successfully
+- [ ] Test files exist with `.test.ts` or `.test.tsx` suffix
+- [ ] Tests cover core functionality:
+  - [ ] Server starts and responds
+  - [ ] Routes return expected HTML
+  - [ ] Components render correctly
+- [ ] Vitest configuration is set up in `vitest.config.ts`
+- [ ] All tests pass before merging
 
 ---
 
@@ -44,6 +57,7 @@ Phase 1 is complete when all three categories below pass. The implementation sho
 
 Before merging to `main`:
 - [ ] All validation criteria above pass
+- [ ] All Vitest tests pass
 - [ ] No extraneous files or dependencies
 - [ ] Git history is clean (one or two logical commits)
 - [ ] Phase 2 can start from this baseline

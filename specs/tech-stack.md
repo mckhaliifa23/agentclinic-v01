@@ -29,6 +29,8 @@ AgentClinic is a server-side TypeScript application. All rendering happens on th
 ## Testing
 
 - **Vitest** — fast, TypeScript-native, compatible with the rest of the stack
+- All validation phases use Vitest tests to verify functionality
+- Test files co-located with source files using `.test.tsx` or `.test.ts` suffix
 
 ## Tooling
 

@@ -4,13 +4,18 @@
 
 1.1 Initialize package.json with type: "module"
 1.2 Install dependencies: `hono`
-1.3 Install dev dependencies: `tsx`, `typescript`
+1.3 Install dev dependencies: `tsx`, `typescript`, `vitest`
 1.4 Create `tsconfig.json` with:
    - Strict mode enabled
    - JSX support: "jsx": "react-jsx", "jsxImportSource": "hono/jsx"
    - Include .tsx files in compilation
 1.5 Configure Hono JSX runtime for proper type inference
 1.6 Add dev script to package.json: `"dev": "tsx watch src/index.tsx"`
+1.7 Add test scripts to package.json:
+   - `"test": "vitest"` - Watch mode for development
+   - `"test:run": "vitest run"` - Single run for CI
+   - `"test:ui": "vitest --ui"` - UI mode for debugging
+1.8 Create `vitest.config.ts` with configuration for the project
 
 ## 2. Implementation
 
@@ -82,3 +87,20 @@
    - Navigation links work
 7.4 Confirm hot-reload works for both HTML and CSS changes
 7.5 Kill server and verify clean shutdown
+
+## 8. Testing with Vitest
+
+8.1 Create test files with `.test.ts` or `.test.tsx` suffix:
+   - `src/index.test.tsx` - Test server and routes
+   - `src/components/Header.test.tsx` - Test Header component
+   - `src/components/Main.test.tsx` - Test Main component
+   - `src/components/Footer.test.tsx` - Test Footer component
+   - `src/components/Layout.test.tsx` - Test Layout component
+   - `src/Home.test.tsx` - Test Home component
+8.2 Write tests for:
+   - Server initialization and startup
+   - Route handlers return correct status codes and content
+   - Component rendering produces expected HTML
+   - CSS file is served correctly
+8.3 Run tests: `npm run test:run`
+8.4 Verify all tests pass before completing the phase
