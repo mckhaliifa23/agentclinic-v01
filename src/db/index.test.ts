@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
-import { getDb, closeDb } from '../../db/database.js'
+import { getDb } from '../../db/database.js'
 import {
   getAllAgents,
   getAgentById,
@@ -10,17 +10,21 @@ import {
   getAgentCountForAilment,
   getAilmentsWithAgentCounts
 } from './index.js'
-import type { Agent, Ailment, IdOnly } from './types.js'
+import type { IdOnly } from './types.js'
 
 describe('Database queries', () => {
   beforeEach(() => {
     // Clear and reseed before each test
     const db = getDb()
+    // eslint-disable-next-line @typescript-eslint/no-base-to-string
     db.exec('DELETE FROM agent_ailments')
+    // eslint-disable-next-line @typescript-eslint/no-base-to-string
     db.exec('DELETE FROM agents')
+    // eslint-disable-next-line @typescript-eslint/no-base-to-string
     db.exec('DELETE FROM ailments')
 
     // Insert test data without explicit IDs to avoid collisions
+    /* eslint-disable @typescript-eslint/no-base-to-string */
     db.exec(`
       INSERT INTO agents (name, model, description) VALUES
       ('Test Agent 1', 'GPT-4', 'A test agent'),
@@ -33,6 +37,7 @@ describe('Database queries', () => {
       ('Depression', 'Feeling depressed', 'severe'),
       ('Stress', 'Feeling stressed', 'moderate')
     `)
+    /* eslint-enable @typescript-eslint/no-base-to-string */
 
     // Get the actual IDs assigned
     const anxiety = db.prepare('SELECT id FROM ailments WHERE name = ?').get('Anxiety') as IdOnly
@@ -49,8 +54,11 @@ describe('Database queries', () => {
   afterEach(() => {
     // Clean up
     const db = getDb()
+    // eslint-disable-next-line @typescript-eslint/no-base-to-string
     db.exec('DELETE FROM agent_ailments')
+    // eslint-disable-next-line @typescript-eslint/no-base-to-string
     db.exec('DELETE FROM agents')
+    // eslint-disable-next-line @typescript-eslint/no-base-to-string
     db.exec('DELETE FROM ailments')
   })
 
@@ -64,6 +72,7 @@ describe('Database queries', () => {
 
     it('returns empty array when no agents exist', () => {
       const db = getDb()
+      // eslint-disable-next-line @typescript-eslint/no-base-to-string
       db.exec('DELETE FROM agents')
       const agents = getAllAgents()
       expect(agents).toHaveLength(0)
@@ -95,6 +104,7 @@ describe('Database queries', () => {
 
     it('returns empty array when no ailments exist', () => {
       const db = getDb()
+      // eslint-disable-next-line @typescript-eslint/no-base-to-string
       db.exec('DELETE FROM ailments')
       const ailments = getAllAilments()
       expect(ailments).toHaveLength(0)
