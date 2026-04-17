@@ -28,12 +28,14 @@ describe('AgentDetail page', () => {
   })
 
   it('renders agent detail page for valid id', () => {
-    const page = <AgentDetail id="1" />
+    const props: { id: string } = { id: '1' }
+    const page = <AgentDetail {...props} />
     expect(page).toBeDefined()
   })
 
   it('renders not found for invalid id', () => {
-    const page = <AgentDetail id="999" />
+    const props: { id: string } = { id: '999' }
+    const page = <AgentDetail {...props} />
     expect(page).toBeDefined()
   })
 })

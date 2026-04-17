@@ -18,7 +18,8 @@ describe('Ailments page', () => {
   })
 
   it('renders ailments page', () => {
-    const page = <Ailments />
+    const props = {}
+    const page = <Ailments {...props} />
     expect(page).toBeDefined()
   })
 })
