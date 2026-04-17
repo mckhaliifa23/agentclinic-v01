@@ -3,10 +3,20 @@ import { Home } from './Home'
 import { Agents } from './pages/Agents'
 import { AgentDetail } from './pages/AgentDetail'
 import { Ailments } from './pages/Ailments'
-import { getDb } from '../db/database.js'
+import { getDb, closeDb } from '../db/database.js'
 
 // Initialize database
 getDb()
+
+// Graceful shutdown handlers
+function shutdown(signal: string) {
+  console.log(`\nReceived ${signal}, closing database connection...`)
+  closeDb()
+  process.exit(0)
+}
+
+process.on('SIGINT', () => shutdown('SIGINT'))
+process.on('SIGTERM', () => shutdown('SIGTERM'))
 
 export const app = new Hono()
 

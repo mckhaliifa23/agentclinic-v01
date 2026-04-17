@@ -1,12 +1,10 @@
 import { Layout } from '../components/Layout'
 import { getAilmentsWithAgentCounts } from '../db/index.js'
+import { getSeverityClass } from '../utils/format.js'
+import { sanitizeText } from '../utils/sanitize.js'
 
 export function Ailments() {
   const ailments = getAilmentsWithAgentCounts()
-
-  const getSeverityClass = (severity: 'mild' | 'moderate' | 'severe') => {
-    return `badge-${severity}`
-  }
 
   return (
     <Layout title="Ailments - AgentClinic">
@@ -26,12 +24,12 @@ export function Ailments() {
             <tr key={ailment.id}>
               <td>
                 <mark class={getSeverityClass(ailment.severity)}>
-                  {ailment.severity}
+                  {sanitizeText(ailment.severity)}
                 </mark>
               </td>
               <td>
-                <strong>{ailment.name}</strong>
-                {ailment.description && <small>{ailment.description}</small>}
+                <strong>{sanitizeText(ailment.name)}</strong>
+                {ailment.description && <small>{sanitizeText(ailment.description)}</small>}
               </td>
               <td>{ailment.agent_count}</td>
             </tr>

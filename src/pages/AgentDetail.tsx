@@ -1,6 +1,8 @@
 import { Layout } from '../components/Layout'
 import { getAgentById, getAilmentsByAgentId } from '../db/index.js'
-import type { Agent, Ailment } from '../db/types.js'
+import type { Agent } from '../db/types.js'
+import { getSeverityClass } from '../utils/format.js'
+import { sanitizeText } from '../utils/sanitize.js'
 
 interface AgentDetailProps {
   id: string
@@ -8,6 +10,18 @@ interface AgentDetailProps {
 
 export function AgentDetail({ id }: AgentDetailProps) {
   const agentId = parseInt(id, 10)
+
+  // Validate ID is a positive integer
+  if (isNaN(agentId) || agentId < 1 || !Number.isInteger(agentId)) {
+    return (
+      <Layout title="Invalid Agent - AgentClinic">
+        <h1>Invalid Agent ID</h1>
+        <p>The agent ID "{id}" is not valid.</p>
+        <a href="/agents" role="button">Back to Agents</a>
+      </Layout>
+    )
+  }
+
   const agent = getAgentById(agentId)
   const ailments = getAilmentsByAgentId(agentId)
 
@@ -21,20 +35,16 @@ export function AgentDetail({ id }: AgentDetailProps) {
     )
   }
 
-  const getSeverityClass = (severity: Ailment['severity']) => {
-    return `badge-${severity}`
-  }
-
   return (
-    <Layout title={`${agent.name} - AgentClinic`}>
+    <Layout title={`${sanitizeText(agent.name)} - AgentClinic`}>
       <div class="grid">
         <div>
           <article>
             <header>
-              <h1>{agent.name}</h1>
-              <small>{agent.model}</small>
+              <h1>{sanitizeText(agent.name)}</h1>
+              <small>{sanitizeText(agent.model)}</small>
             </header>
-            <p>{agent.description || 'No description provided.'}</p>
+            <p>{sanitizeText(agent.description) || 'No description provided.'}</p>
           </article>
 
           <nav aria-label="Breadcrumb">
@@ -53,10 +63,10 @@ export function AgentDetail({ id }: AgentDetailProps) {
               {ailments.map(ailment => (
                 <li key={ailment.id}>
                   <mark class={getSeverityClass(ailment.severity)}>
-                    {ailment.severity}
+                    {sanitizeText(ailment.severity)}
                   </mark>{' '}
-                  <strong>{ailment.name}</strong>
-                  {ailment.description && <p>{ailment.description}</p>}
+                  <strong>{sanitizeText(ailment.name)}</strong>
+                  {ailment.description && <p>{sanitizeText(ailment.description)}</p>}
                 </li>
               ))}
             </ul>

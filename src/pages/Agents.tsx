@@ -1,5 +1,6 @@
 import { Layout } from '../components/Layout'
 import { getAllAgents } from '../db/index.js'
+import { sanitizeText } from '../utils/sanitize.js'
 
 export function Agents() {
   const agents = getAllAgents()
@@ -13,10 +14,10 @@ export function Agents() {
         {agents.map(agent => (
           <article key={agent.id}>
             <header>
-              <strong>{agent.name}</strong>
-              <small><br />{agent.model}</small>
+              <strong>{sanitizeText(agent.name)}</strong>
+              <small><br />{sanitizeText(agent.model)}</small>
             </header>
-            <p>{agent.description || 'No description provided.'}</p>
+            <p>{sanitizeText(agent.description) || 'No description provided.'}</p>
             <footer>
               <a href={`/agents/${agent.id}`} role="button" class="secondary">
                 View Profile
