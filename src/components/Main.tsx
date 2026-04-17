@@ -1,9 +1,5 @@
-import type { PropsWithChildren } from 'hono/jsx'
+import {FC, PropsWithChildren} from "hono/jsx";
 
-export function Main({ children }: PropsWithChildren) {
-  return (
-    <main>
-      {children}
-    </main>
-  )
-}
+export const Main: FC<PropsWithChildren> = ({children}) => (
+    <main>{children}</main>
+);

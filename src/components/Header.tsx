@@ -1,16 +1,17 @@
-export function Header() {
-  return (
-    <header>
-      <nav>
-        <ul>
-          <li><strong>AgentClinic</strong></li>
-        </ul>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/agents">Agents</a></li>
-          <li><a href="/ailments">Ailments</a></li>
-        </ul>
-      </nav>
-    </header>
-  )
-}
+import {FC} from "hono/jsx";
+
+export const Header: FC = () => (
+  <header>
+    <nav>
+      <a href="/">AgentClinic</a>
+      <ul>
+        <li>
+          <a href="/agents">Agents</a>
+        </li>
+        <li>
+          <a href="/ailments">Ailments</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+);

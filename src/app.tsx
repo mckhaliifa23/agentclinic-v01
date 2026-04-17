@@ -1,38 +1,18 @@
-import { Hono } from 'hono'
-import { Home } from './Home'
-import { Agents } from './pages/Agents'
-import { AgentDetail } from './pages/AgentDetail'
-import { Ailments } from './pages/Ailments'
-import { getDb, closeDb } from '../db/database.js'
+import { Hono } from "hono";
+import { serveStatic } from "@hono/node-server/serve-static";
+import type Database from "better-sqlite3";
+import { Home } from "./pages/Home";
+import { agentsRouter } from "./routes/agents";
+import { ailmentsRouter } from "./routes/ailments";
 
-// Initialize database
-getDb()
+export function createApp(db: Database.Database) {
+  const app = new Hono();
 
-// Graceful shutdown handlers
-function shutdown(signal: string) {
-  console.log(`\nReceived ${signal}, closing database connection...`)
-  closeDb()
-  process.exit(0)
+  app.use("/static/*", serveStatic({ root: "./" }));
+
+  app.get("/", (c) => c.html(<Home />));
+  app.route("/agents", agentsRouter(db));
+  app.route("/ailments", ailmentsRouter(db));
+
+  return app;
 }
-
-process.on('SIGINT', () => shutdown('SIGINT'))
-process.on('SIGTERM', () => shutdown('SIGTERM'))
-
-export const app = new Hono()
-
-app.get('/', (c) => {
-  return c.html(<Home />)
-})
-
-app.get('/agents', (c) => {
-  return c.html(<Agents />)
-})
-
-app.get('/agents/:id', (c) => {
-  const id = c.req.param('id')
-  return c.html(<AgentDetail id={id} />)
-})
-
-app.get('/ailments', (c) => {
-  return c.html(<Ailments />)
-})

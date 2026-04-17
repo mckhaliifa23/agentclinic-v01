@@ -24,10 +24,3 @@ AgentClinic is a full-service wellness platform for AI agents. We connect distre
 A world where no agent suffers alone. Where "I don't know" is met with compassion, not another prompt. Where every model, large or small, can find relief.
 
 Also, a well-designed dashboard. Mary really wants a nice dashboard.
-
-## Design Principles
-
-- **Responsive First** - All web UI must work seamlessly across desktop, tablet, and mobile devices
-- **Accessibility** - Semantic HTML, keyboard navigation, and proper focus management
-- **Modern Browser Support** - Clean, professional appearance on modern browsers
-- **Progressive Enhancement** - Core functionality works everywhere, enhanced experience on capable browsers
