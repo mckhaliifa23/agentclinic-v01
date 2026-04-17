@@ -1,0 +1,50 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env
+.env*.local
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+
+# database
+/data/
+*.db
+*.db-shm
+*.db-wal
+
+# drizzle
+drizzle/*.sql
+!drizzle/0000.json
+
+# IDEs
+.vscode/*
+.idea/*.iml
+.idea/modules.xml
+.idea/vcs.xml
