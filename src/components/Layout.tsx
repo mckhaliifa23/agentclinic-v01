@@ -4,7 +4,7 @@ import {Footer} from "./Footer";
 import {Main} from "./Main";
 
 export const Layout: FC<PropsWithChildren> = ({ children }) => (
-  <html lang="en">
+  <html lang="en" data-theme="dark">
     <head>
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />

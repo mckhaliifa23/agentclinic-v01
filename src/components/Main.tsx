@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren} from "hono/jsx";
 
 export const Main: FC<PropsWithChildren> = ({children}) => (
-    <main>{children}</main>
+    <main style={{ padding: '0 1rem' }}>{children}</main>
 );

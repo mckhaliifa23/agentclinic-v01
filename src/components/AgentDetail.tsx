@@ -32,8 +32,9 @@ export const AgentDetail: FC<AgentDetailProps> = ({
         </>
       )}
     </article>
-    <p>
-      <a href="/agents">← Back to agents</a>
-    </p>
+    <div style={{ display: "flex", gap: "1rem", marginTop: "1rem" }}>
+      <a role="button" href={`/appointments/book?agent_id=${agent.id}`}>Book Appointment</a>
+      <a role="button" href="/agents">← Back to agents</a>
+    </div>
   </Layout>
 );
